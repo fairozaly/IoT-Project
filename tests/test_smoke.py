@@ -1,4 +1,3 @@
-import platform
 import sqlite3
 import tempfile
 import unittest
@@ -373,8 +372,6 @@ class StoreSmokeTest(unittest.TestCase):
         gpio_backend.GPIO.setmode(gpio_backend.GPIO.BCM)
         gpio_backend.GPIO.setup(17, gpio_backend.GPIO.OUT)
         gpio_backend.GPIO.output(17, gpio_backend.GPIO.HIGH)
-        if platform.system() == "Darwin":
-            self.assertIsInstance(gpio_backend.GPIO, gpio_backend._MockGPIO)
 
     def test_quebec_phone_validation_is_strict_and_canonical(self):
         valid_values = (

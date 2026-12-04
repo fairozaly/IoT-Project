@@ -9,11 +9,11 @@
 #define FRIDGE_NAME "Frig2"
 
 
-#define MQTT_SERVER_ADDRESS "172.20.10.5"
+#define MQTT_SERVER_ADDRESS ""
 #define MQTT_SERVER_PORT 1883
 
-#define NETWORK_SSID "Spyro"
-#define NETWORK_PASSWORD "ukdy76299"
+#define NETWORK_SSID ""
+#define NETWORK_PASSWORD ""
 
 class state_t {
 public:

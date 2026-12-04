@@ -15,7 +15,6 @@
     <div class="sc-left">
       <section class="sc-panel sc-scanner" aria-labelledby="scScanTitle"><div class="sc-panel-title"><div><h2 id="scScanTitle">Scan products</h2><p>All tags in the reader are processed together.</p></div><span id="scReaderBadge" class="sc-reader-status" role="status" aria-live="polite">Reader not connected</span></div>
       <div class="sc-scan-zone"><div class="sc-scan-illustration" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="23" y="27" width="54" height="46" rx="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M38 40v20m7-20v20m8-20v20m7-20v20M13 22V13h9m56 0h9v9M13 78v9h9m56 0h9v-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><h3 id="scScanHeadline">Scanning automatically</h3><p id="scScanCaption">Place your products in the reader detection area.</p><p class="sc-helper">The reader starts automatically. Scan results appear here as tags are detected.</p></div>
-      <div id="scMockControls" class="sc-mock-controls" hidden data-products="{{ mock_products | tojson | forceescape }}"></div>
       <div class="sc-event-row"><span id="scLastScan">No tags detected yet</span><span id="scScanCount">0 unique tags</span></div>
       <div id="scNotice" class="sc-notice" role="status" aria-live="polite" hidden></div>
       </section>

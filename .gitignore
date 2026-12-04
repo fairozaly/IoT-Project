@@ -1,8 +1,9 @@
 __pycache__/
 *.pyc
 data/
+node_modules/
+.venv/
 
 *.db
-.DS_Store
 .lgd-nfy0
 .env

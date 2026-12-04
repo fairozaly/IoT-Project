@@ -1,8 +1,11 @@
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(PROJECT_ROOT / ".env")
+load_dotenv(Path(__file__).with_name(".env"), override=False)
 
 MAIL_SENDER_EMAIL = os.getenv("MAIL_SENDER_EMAIL", "")
 MAIL_SENDER_SECRET = os.getenv("MAIL_SENDER_SECRET", "")

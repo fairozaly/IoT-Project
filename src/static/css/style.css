@@ -63,7 +63,7 @@ html{
 body{
     margin:0;
     background:var(--bg);color:var(--ink);
-    font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+    font-family:Inter,'Segoe UI',Arial,sans-serif;
     font-size:14px
 }
 
@@ -1013,7 +1013,7 @@ h2,h3,p{
 }
 
 .fd-chart-area text {
-    font:11px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font:11px 'Segoe UI',Arial,sans-serif;
     fill:var(--muted)
 }
 
@@ -2891,38 +2891,6 @@ body.dark-mode.checkout-page {
     font-size: 10px;
 }
 
-.sc-mock-controls {
-    margin-top: 20px;
-    padding-top: 18px;
-    border-top: 1px solid var(--sc-line);
-}
-
-.sc-mock-controls h3 {
-    margin: 0 0 5px;
-    color: var(--sc-text);
-    font-size: 13px;
-}
-
-.sc-mock-controls p {
-    margin: 0 0 12px;
-    color: var(--sc-muted);
-    font-size: 11px;
-}
-
-.sc-mock-actions {
-    margin-bottom: 12px;
-}
-
-.sc-mock-product-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.sc-mock-product-list .sc-btn {
-    padding: 9px 12px;
-}
-
 .sc-event-row {
     display: flex;
     justify-content: space-between;
@@ -3444,11 +3412,6 @@ body.checkout-page {
 
 .checkout-page .sc-scan-zone p {
     font-size: 11px;
-}
-
-.checkout-page .sc-mock-controls {
-    margin-top: 14px;
-    padding-top: 14px;
 }
 
 .checkout-page .sc-event-row {

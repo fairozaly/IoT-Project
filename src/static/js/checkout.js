@@ -24,116 +24,6 @@
     let lastTagAt = 0;
     const seenEpcs = new Set();
 
-    function isMacOSBrowser() {
-        const userAgent = navigator.userAgent || '';
-        const platform = navigator.userAgentData?.platform || navigator.platform || '';
-        const isTouchMac = navigator.maxTouchPoints > 1 && /Macintosh|Mac OS X/i.test(userAgent);
-        return !isTouchMac && (/Macintosh|Mac OS X/i.test(userAgent) || /^Mac/i.test(platform));
-    }
-
-    function initMockControls() {
-        const container = $('scMockControls');
-        if (!container || !isMacOSBrowser()) return;
-
-        let products;
-        try {
-            products = JSON.parse(container.dataset.products || '[]');
-        } catch (error) {
-            return;
-        }
-        if (!Array.isArray(products) || !products.length) return;
-
-        const title = document.createElement('h3');
-        title.textContent = 'Simulate RFID scans';
-        const description = document.createElement('p');
-        description.textContent = 'macOS test control. Each click scans one registered sample tag.';
-        const sampleBasket = document.createElement('button');
-        sampleBasket.type = 'button';
-        sampleBasket.className = 'sc-btn sc-btn-primary';
-        sampleBasket.textContent = 'Load sample basket';
-        sampleBasket.title = 'Scan three available sample products';
-        const list = document.createElement('div');
-        list.className = 'sc-mock-product-list';
-        const mockButtons = new Map();
-
-        function availableEpc(product) {
-            const epcs = Array.isArray(product.epcs) ? product.epcs : [];
-            return epcs.find(value => !seenEpcs.has(value));
-        }
-
-        products.forEach(product => {
-            const epcs = Array.isArray(product.epcs) ? product.epcs : [];
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'sc-btn sc-btn-soft';
-            button.textContent = `Scan ${product.name}`;
-            button.dataset.productId = String(product.product_id);
-            button.disabled = !product.in_stock || epcs.length === 0;
-            if (!product.in_stock) button.title = 'Out of stock';
-            if (epcs.length === 0) button.title = 'No sample RFID tags are registered';
-            button.addEventListener('click', async () => {
-                if (button.disabled) return;
-                const epc = epcs.find(value => !seenEpcs.has(value));
-                if (!epc) {
-                    button.disabled = true;
-                    button.title = 'All sample RFID tags have been scanned';
-                    return;
-                }
-                button.disabled = true;
-                try {
-                    await addTagProduct({
-                        epc,
-                        product: {product_id: product.product_id, name: product.name}
-                    });
-                    recordScan(epc, product.name);
-                } catch (error) {
-                    notice(error.message, true);
-                } finally {
-                    button.disabled = !product.in_stock || !epcs.some(value => !seenEpcs.has(value));
-                    if (button.disabled && epcs.length) {
-                        button.title = 'All sample RFID tags have been scanned';
-                    }
-                }
-            });
-            mockButtons.set(product.product_id, button);
-            list.append(button);
-        });
-
-        sampleBasket.addEventListener('click', async () => {
-            const sampleProducts = products
-                .filter(product => product.in_stock && availableEpc(product))
-                .slice(0, 3);
-            if (!sampleProducts.length) {
-                notice('No unused sample stock is available. Clear the basket or add more stock.', true);
-                return;
-            }
-            sampleBasket.disabled = true;
-            try {
-                for (const product of sampleProducts) {
-                    const epc = availableEpc(product);
-                    await addTagProduct({
-                        epc,
-                        product: {product_id: product.product_id, name: product.name}
-                    });
-                    recordScan(epc, product.name);
-                    const button = mockButtons.get(product.product_id);
-                    if (button) button.disabled = !availableEpc(product);
-                }
-                notice('Sample basket loaded. Continue to membership and payment.');
-            } catch (error) {
-                notice(error.message, true);
-            } finally {
-                sampleBasket.disabled = false;
-            }
-        });
-
-        const basketActions = document.createElement('div');
-        basketActions.className = 'sc-mock-actions';
-        basketActions.append(sampleBasket);
-        container.append(title, description, basketActions, list);
-        container.hidden = false;
-    }
-
     function notice(text, error = false) {
         const el = $('scNotice');
         el.hidden = false;
@@ -450,7 +340,6 @@
         clearTimeout(readerTimer);
     });
 
-    initMockControls();
     setStep(1);
     cartRequest().catch(error => notice(error.message, true)).finally(pollTags);
 })();

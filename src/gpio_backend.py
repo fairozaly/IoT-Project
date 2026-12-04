@@ -1,7 +1,5 @@
 """Select the GPIO implementation for the current machine."""
 
-import platform
-
 
 class _MockGPIO:
     """Small RPi.GPIO-compatible mock for machines without GPIO hardware."""
@@ -24,13 +22,7 @@ class _MockGPIO:
         pass
 
 
-if platform.system() == "Darwin":
-    # RPi.GPIO is not available on macOS, and importing it can fail before
-    # the application has a chance to start. Select the mock explicitly.
+try:
+    import RPi.GPIO as GPIO
+except (ImportError, RuntimeError):
     GPIO = _MockGPIO()
-else:
-    try:
-        import RPi.GPIO as GPIO
-    except (ImportError, RuntimeError):
-        # Keep local development usable on other non-Pi platforms too.
-        GPIO = _MockGPIO()

@@ -661,22 +661,10 @@ def remove_product(product_id):
 @app.route("/checkout")
 def checkout():
     cart_owner()
-    mock_products = [
-        {
-            "product_id": product["product_id"],
-            "name": product["name"],
-            "in_stock": product["quantity"] > 0,
-            "epcs": [
-                tag["epc"] for tag in get_product_tags(product["product_id"])
-            ],
-        }
-        for product in get_products()
-    ]
     response = app.make_response(render_template(
         "checkout.html",
         active_page="checkout",
         checkout_customer=checkout_customer(),
-        mock_products=mock_products,
     ))
     response.cache_control.no_store = True
     return response
@@ -900,4 +888,9 @@ def create_app(test_config=None):
 
 if __name__ == "__main__":
     app = create_app()
-    app.run(debug=True, use_reloader=False)
+    app.run(
+        host=os.getenv("HOST", "0.0.0.0"),
+        port=int(os.getenv("PORT", "5001")),
+        debug=False,
+        use_reloader=False,
+    )

@@ -5,7 +5,7 @@ from pathlib import Path
 from flask import current_app, g
 from validation_security import normalize_quebec_phone
 
-DATABASE = str(Path(__file__).resolve().parent / "smart_store.db")
+DATABASE = str(Path(__file__).resolve().parent.parent / "smart_store.db")
 
 def get_db():
     db = getattr(g, "_database", None)
